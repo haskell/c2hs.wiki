@@ -1,5 +1,3 @@
-# Release Notes
-
 Important changes (especially those affecting the semantics of the
 tool) are documented in the following.
 

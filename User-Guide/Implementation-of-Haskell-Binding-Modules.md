@@ -1,5 +1,3 @@
-# Implementation of Haskell Binding Modules
-
 A discussion of binding modules, the principles behind the tool, and a
 discussion of related work can be found in a research paper located at
 <http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs>.  All

@@ -1,5 +1,3 @@
-# Bug Reports and Suggestions
-
 Bugs and feature requests can be reported via the GitHub issues
 tracker: <https://github.com/haskell/c2hs/issues>.  Alternatively if
 you prefer email please send your bug reports and suggestions to the

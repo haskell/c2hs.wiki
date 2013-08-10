@@ -1,5 +1,3 @@
-# Installation
-
 There follows a brief discussion of the installation from source.
 There is, however, a file `INSTALL` in the source distribution, which
 is more frequently updated and should be consulted in any case.

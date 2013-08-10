@@ -1,5 +1,3 @@
-# Usage of `c2hs`
-
 Let's have a brief look at how to call the tool and how to use the
 generated interfaces.
 

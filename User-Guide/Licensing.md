@@ -1,4 +1,4 @@
-# Copyright
+## Copyright
 
 `c2hs` is Copyright (C) [1999..2005] Manuel M. T. Chakravarty
 
