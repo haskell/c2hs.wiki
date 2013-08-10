@@ -23,12 +23,12 @@ function hooks and conditional compilation.
 
 ----
 
- * [Installation]
- * [Usage]
+ * [Installation](Installation)
+ * [Usage](Usage)
  * [Implementation of Haskell Binding Modules](Binding Modules)
  * [Bug Reports and Suggestions](Bug Reports)
- * [Release Notes]
- * [Licensing]
+ * [Release Notes](Release Notes)
+ * [Licensing](Licensing)
 
 ----
 
