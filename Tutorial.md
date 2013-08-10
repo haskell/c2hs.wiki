@@ -1,22 +1,23 @@
-% The Binding Generator `c2hs`
-% Manuel Chakravarty (`chak@cse.unsw.edu.au`)
-% November 2007
+_Manuel Chakravarty (`chak@cse.unsw.edu.au`)_
+<br>
+_November 2007_
 
-<abstract>
-  `c2hs` is an interface generator that simplifies the development of
-  [Haskell](http://haskell.org) bindings to C libraries.  The
-  tool processes existing C header files that determine data layout and function
-  signatures on the C side in conjunction with Haskell modules that specify
-  Haskell-side type signatures and marshaling details.  Hooks embedded in the
-  Haskell code signal access to C structures and functions -- they are expanded
-  by the interfacing tool in dependence on information from the corresponding C
-  header file.  Another noteworthy property is the lightweight nature of the
-  approach.
-</abstract>
+----
+`c2hs` is an interface generator that simplifies the development of
+[Haskell](http://haskell.org) bindings to C libraries.  The
+tool processes existing C header files that determine data layout and function
+signatures on the C side in conjunction with Haskell modules that specify
+Haskell-side type signatures and marshaling details.  Hooks embedded in the
+Haskell code signal access to C structures and functions -- they are expanded
+by the interfacing tool in dependence on information from the corresponding C
+header file.  Another noteworthy property is the lightweight nature of the
+approach.
+
+----
 
 More background information is available in a research paper
 discussing `c2hs`, which is at
-[http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs].  However,
+<http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs>.  However,
 this paper does not cover the more recent advanced features such as
 function hooks and conditional compilation.
 
@@ -24,31 +25,32 @@ function hooks and conditional compilation.
 
 # Installation
 
-It follows a brief discussion of the installation from source.  There
+There follows a brief discussion of the installation from source.  There
 is, however, a file `INSTALL` in the source distribution, which is
 more frequently updated and should be consulted in any case.
 
+The following material assumes that you are installing from source, but there
+are a number of pre-compiled binary packages of `c2hs` available for different
+operating systems:
 
-## Where is the Source?
-
-The master site of `c2hs` is at
-[http://www.cse.unsw.edu.au/~chak/haskell/c2hs/].  It has all the
-latest information and sources.  Furthermore, it explains how to get
-access to the `c2hs` Darcs repository and has references to
-pre-compiled binaries.
+ * [MacPorts](https://trac.macports.org/browser/trunk/dports/devel/hs-c2hs/Portfile)
+ * [FreshPorts](http://www.freshports.org/devel/hs-c2hs/)
+ * [Debian](http://packages.debian.org/search?keywords=c2hs)
 
 
-## What Else Do I Need?
+## What Do I Need?
 
-You need a Haskell system supported by `c2hs`. Currently, this is only
+Apart from the source code (available from [this GitHub
+repository](https://github.com/haskell/c2hs)), you need a Haskell system
+supported by `c2hs`. Currently, this is only
 the *Glasgow Haskell Compiler (GHC)*, which you can obtain from
-[http://haskell.org/ghc/].  Furthermore, you need the Haskell package
+<http://haskell.org/ghc/>.  Furthermore, you need the Haskell package
 system Cabal. See the `INSTALL` file for details on supported
 versions.
 
 To build the documentation, you will also need the *SGML Tools*, which
 you find at your nearest sunsite or Linux mirror or at
-[ftp://ftp.lip6.fr/pub/sgml-tools/].  On an up-to-date Linux system,
+<ftp://ftp.lip6.fr/pub/sgml-tools/>.  On an up-to-date Linux system,
 the tools are probably already installed.
 
 
@@ -56,16 +58,18 @@ the tools are probably already installed.
 
 The short answer is
 
-```
-$ tar -xzf *package*.tar.gz      # unpack the sources
-$ cd *package*                   # change to the toplevel directory
+```shell
+$ tar -xzf package.tar.gz      # unpack the sources
+$ cd package                   # change to the toplevel directory
 $ runghc Setup.hs configure    # configure the build system
 $ runghc Setup.hs build        # build everything
 [ Become root if necessary ]
 $ runghc Setup.hs install      # install c2hs
 ```
 
-In the `INSTALL` file, there are more details.
+where `package` is something like `c2hs-0.16.4.tar.gz`.
+
+The `INSTALL` file in the distribution has more details.
 
 Optionally, you can build the documentation by issuing `make doc` and
 install it with `make install-doc`.
@@ -83,7 +87,7 @@ generated interfaces.
 `c2hs` is implemented by the executable `c2hs`. The simplest form of
 usage is
 
-```
+```shell
 c2hs Lib.chs
 ```
 
@@ -94,7 +98,7 @@ contain a cpp `#include` directive to determine the C-side interface
 of the library. Alternatively, a C header file can be specified on the
 command line, as in
 
-```
+```shell
 c2hs lib.h Lib.chs
 ```
 
@@ -114,7 +118,7 @@ linkend="import"/>the section on import hooks for details).
 
 The executable `c2hs` has a couple more options:
 
-```
+```shell
 Usage: c2hs [ option... ] [header-file] binding-file
 
   -C CPPOPTS   --cppopts=CPPOPTS    pass CPPOPTS to the C preprocessor
@@ -123,7 +127,7 @@ Usage: c2hs [ option... ] [header-file] binding-file
   -h, -?       --help               brief help (the present message)
   -i INCLUDE   --include=INCLUDE    include paths for .chi files
   -k           --keep               keep pre-processed C header
-  -l           --copy-library       copy `C2HS' library module in
+  -l           --copy-library       copy 'C2HS' library module in
   -o FILE      --output=FILE        output result to FILE (should end in .hs)
   -p PLATFORM  --platform=PLATFORM  platform to use for cross compilation
   -t PATH      --output-dir=PATH    place generated files in PATH
@@ -135,7 +139,7 @@ The dump TYPE can be
   trace   -- trace compiler phases
   genbind -- trace binding generation
   ctrav   -- trace C declaration traversal
-  chs     -- dump the binding file (adds `.dump' to the name)
+  chs     -- dump the binding file (adds '.dump' to the name)
 PLATFORM can be x86_64-linux, i686-linux, m68k-palmos
 ```
 
@@ -144,8 +148,8 @@ header file needs any special options (like `-D` or `-I`) to go
 through the C pre-processor, here is the place to pass them.  A call
 may look like this:
 
-```
-c2hs --cppopts='-I/some/obscure/dir' --cppopts=-DEXTRA' *Lib*.chs
+```shell
+c2hs --cppopts='-I/some/obscure/dir' --cppopts=-DEXTRA' Lib.chs
 ```
 
 If you have more than one option that you want to pass to the
@@ -186,7 +190,7 @@ same directory as the generated binding whenever it is given the
 
 A discussion of binding modules, the principles behind the tool, and a
 discussion of related work can be found in a research paper located at
-[http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs].  All
+<http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs>.  All
 features described in the paper, except `enum define` hooks are
 implemented in the tool, but since the publication of the paper, the
 tool has been extended further.  The library interface essentially
@@ -199,14 +203,14 @@ in binding modules.
 
 ## Import Hooks
     
-```
-{#import [qualified] *modid*#}
+```haskell
+{#import [qualified] modid#}
 ```
 
-Is translated into the same syntactic form in Haskell, which implies
+This is translated into the same syntactic form in Haskell, which implies
 that it may be followed by an explicit import list.  Moreover, it
-implies that the module `*modid*` is also generated by `c2hs` and
-instructs the tool to read the file `*modid*.chi`.
+implies that the module `modid` is also generated by `c2hs` and
+instructs the tool to read the file `modid.chi`.
     
 If an explicit output file name is given (`--output` option), this
 name determines the basename for the `.chi` file of the currently
@@ -229,17 +233,17 @@ style to use import hooks for any module generated by `c2hs`.
       
 ## Context Hooks
     
-```
-{#context [lib = *lib*] [prefix = *prefix*]#}
+```haskell
+{#context [lib = libname] [prefix = pfx]#}
 ```
 
 Context hooks define a set of global configuration options.
 Currently, there are two parameters which are both strings
 
- * `*lib*` is a dynamic library that contains symbols needed by the
+ * `libname` is a dynamic library that contains symbols needed by the
    present binding.
         
- * `*prefix*` is an identifier prefix that may be omitted in the
+ * `pfx` is an identifier prefix that may be omitted in the
    lexemes of identifiers referring to C definitions in any binding
    hook.  The is useful as C libraries often use a prefix, such as
    `gtk_`, as a form of poor man's name spaces.  Any occurrence of
@@ -251,7 +255,7 @@ Currently, there are two parameters which are both strings
 Both parameters are optional.  An example of a context hook is the
 following:
 
-```
+```haskell
 {#context prefix = "gtk"#}
 ```
     
@@ -261,13 +265,13 @@ in the module.
     
 ## Type Hooks
     
-```
-{#type *ident*#}
+```haskell
+{#type ident#}
 ```
 
 A type hooks maps a C type to a Haskell type.  As an example, consider
 
-```
+```haskell
 type GInt = {#type gint#}
 ```
 
@@ -277,14 +281,14 @@ not admissible.
     
 ## Sizeof Hooks
     
-```
-{#sizeof *ident*#}
+```haskell
+{#sizeof ident#}
 ```
 
 A sizeof hooks maps a C type to its size in bytes.  As an example,
 consider
 
-```
+```haskell
 gIntSize :: Int
 gIntSize  = {#sizeof gint#}
 ```
@@ -296,34 +300,34 @@ using `Storable.sizeOf`.
 
 ## Enumeration Hooks
     
-```
-{#enum *cid* [as *hsid*] {*alias1* , ... , *aliasn*}
-  [with prefix = *pref*] [deriving (*clid1* , ... , *clidn*)]#}
+```haskell
+{#enum cid [as hsid] {alias1 , ... , aliasn}
+  [with prefix = pfx] [deriving (clid1 , ... , clidn)]#}
 ```
 
-Rewrite the C enumeration called `*cid*` into a Haskell data type
+Rewrite the C enumeration called `cid` into a Haskell data type
 declaration, which is made an instance of `Enum` such that the
 ordinals match those of the enumeration values in C.  This takes
 explicit enumeration values in the C definitions into account.  If
-`*hsid*` is given, this is the name of the Haskell data type.  The
-identifiers `*clid1*` to `*clidn*` are added to the deriving clause of
+`hsid` is given, this is the name of the Haskell data type.  The
+identifiers `clid1` to `clidn` are added to the deriving clause of
 the Haskell type.
     
 By default, the names of the C enumeration are used for the
-constructors in Haskell.  If `*alias1*` is `underscoreToCase`, the
+constructors in Haskell.  If `alias1` is `underscoreToCase`, the
 original C names are capitalised and the use of underscores is
 rewritten to caps.  If it is `upcaseFirstLetter` or
 `downcaseFirstLetter`, the first letter of the original C name changes
 case correspondingly.  It is also possible to combine
 `underscoreToCase` with one of `upcaseFirstLetter` or
-`downcaseFirstLetter`. Moreover, `*alias1*` to `*aliasn*` may be
-aliases of the form `*cid* as *hsid*`, which map individual C names to
+`downcaseFirstLetter`. Moreover, `alias1` to `aliasn` may be
+aliases of the form `cid as hsid`, which map individual C names to
 Haskell names.  Instead of the global prefix introduced by a context
-hook, a local prefix `*pref*` can optionally be specified.
+hook, a local prefix `pfx` can optionally be specified.
     
 As an example, consider
 
-```
+```haskell
 {#enum WindowType {underscoreToCase} deriving (Eq)#}
 ```
 
@@ -331,60 +335,61 @@ As an example, consider
 ## `enum define` hooks
 
 Many C libraries do not use enum types, but macro definitions to
-implement constants.  c2hs provides `enum define` hooks generate a
+implement constants.  `c2hs` provides `enum define` hooks to generate a
 haskell datatype from a collection of macro definitions.
 
-```
-{#enum define *hsid* {*alias1* , ... , *aliasn*} [deriving (*clid1* , ... , *clidn*)]#}
+```haskell
+{#enum define hsid {alias1 , ... , aliasn} [deriving (clid1 , ... , clidn)]#}
 ```
 
-Create a haskell datatype `*hsid*`, with nullary constructors as given
-by the aliases `*alias1*` through `*aliasn*`. Each alias has to be of
-the form `*macrodef* as *hsid*`, where `*hsid*` is the name of the
-nullary haskell constructor, and `*macrodef*` the C macro which the
+Create a haskell datatype `hsid`, with nullary constructors as given
+by the aliases `alias1` through `aliasn`. Each alias has to be of
+the form `macrodef as hsid`, where `hsid` is the name of the
+nullary haskell constructor, and `macrodef` the C macro which the
 haskell constructor should map to. The deriving part is handled as in
 ordinary `enum` hooks.
 
 Here's an example
 
-```
+```c
 #define X 0
 #define Y 1
 ```
 
-```
+```haskell
 {#enum define Axis {X as Axis0, Y as Axis1} deriving (Eq,Ord) #}
 ```
 
         
 ## Call Hooks
     
-```
-{#call [pure] [unsafe] *cid* [as (*hsid* | ^)]#}
+```haskell
+{#call [pure] [unsafe] cid [as (hsid | ^)]#}
 ```
 
-A call hook rewrites to a call to the C function `*cid*` and also
+A call hook rewrites to a call to the C function `cid` and also
 ensures that the appropriate foreign import declaration is generated.
 The tags `pure` and `unsafe` specify that the external function is
 purely functional and cannot re-enter the Haskell runtime,
-respectively.  If `*hsid*` is present, it is used as the identifier
-for the foreign declaration, which otherwise defaults to the `*cid*`.
-When instead of `*hsid*`, the symbol `^` is given, the `*cid*` after
+respectively.  If `hsid` is present, it is used as the identifier
+for the foreign declaration, which otherwise defaults to the `cid`.
+When instead of `hsid`, the symbol `^` is given, the `cid` after
 conversion from C's underscore notation to a capitalised identifier is
 used.
     
 As an example, consider
 
-```
+```haskell
 sin :: Float -> Float
 sin  = {#call pure sin as "_sin"#}
 ```
-    
+
+
 ## Function Hooks
     
-```
-{#fun  [pure] [unsafe] *cid* [as (*hsid* | ^)]
-[*ctxt* =>] { *parm1* , ... , *parmn* } -> *parm*
+```haskell
+{#fun  [pure] [unsafe] cid [as (hsid | ^)]
+[ctxt =>] { parm1 , ... , parmn } -> parm
 ```
 
 Function hooks are call hooks including parameter marshalling.  Thus,
@@ -392,36 +397,36 @@ the components of a function hook up to and including the `as` alias
 are the same as for call hooks.  However, an `as` alias has a
 different meaning; it specifies the name of the generated Haskell
 function.  The remaining components use literals enclosed in backwards
-and foward single quotes (``` and `'`) to denote Haskell code
+and foward single quotes to denote Haskell code
 fragments (or more precisely, parts of the Haskell type signature for
-the bound function).  The first one is the phrase `*ctxt*` preceding
+the bound function).  The first one is the phrase `ctxt` preceding
 `=>`, which denotes the type context.  This is followed by zero or
-more type and marshalling specifications `*parm1*` to `*parmn*` for
-the function arguments and one `*parm*` for the function result.  Each
-such specification `*parm*` has the form
+more type and marshalling specifications `parm1` to `parmn` for
+the function arguments and one `parm` for the function result.  Each
+such specification `parm` has the form
 
-```
-[*inmarsh* [* | -]] *hsty*[&amp;] [*outmarsh* [*] [-]]
+```haskell
+[inmarsh [* | -]] hsty[&] [outmarsh [*] [-]]
 ```
 
-where `*hsty*` is a Haskell code fragment denoting a Haskell type.
+where `hsty` is a Haskell code fragment denoting a Haskell type.
 The optional information to the left and right of this type determines
 the marshalling of the corresponding Haskell value to and from C; they
 are called the *in* and *out* marshaller, respectively.
     
-Each marshalling specification `*parm*` corresponds to one or two
+Each marshalling specification `parm` corresponds to one or two
 arguments of the C function, in the order in which they are given.  A
-marshalling specification in which the symbol `&amp;` follows the
+marshalling specification in which the symbol `&` follows the
 Haskell type corresponds to two C function arguments; otherwise, it
-corresponds only to one argument.  The `*parm*` following the left
+corresponds only to one argument.  The `parm` following the left
 arrow `->` determines the marshalling of the result of the C function
-and may not contain the symbol `&amp;`.
+and may not contain the symbol `&`.
     
 The `*-` output marshal specification is for monadic actions that must
 be executed but whose results are discarded. This is very useful for
 e.g. checking an error value and throwing an exception if needed.
     
-Both `*inmarsh*` and `*outmarsh*` are identifiers of Haskell
+Both `inmarsh` and `outmarsh` are identifiers of Haskell
 marshalling functions.  By default they are assumed to be pure
 functions; if they have to be executed in the `IO` monad, the function
 name needs to be followed by a star symbol `*`.  Alternatively, the
@@ -454,13 +459,13 @@ are as follows:
         
  * `String` and `char*` with explicit length: `withCStringLen*`
         
- * `*T*` and `*T**`: `with*`
+ * `T` and `T*`: `with*`
         
- * `*T*` and `*T**` where `*T*` is an integral type: `withIntConv*`
+ * `T` and `T*` where `T` is an integral type: `withIntConv*`
         
- * `*T*` and `*T**` where `*T*` is a floating type: `withFloatConv*`
+ * `T` and `T*` where `T` is a floating type: `withFloatConv*`
         
- * `Bool` and `*T**` where `*T*` is an integral type: `withFromBool*`
+ * `Bool` and `T*` where `T` is an integral type: `withFromBool*`
         
 The defaults for the out marshaller of the result are the converse of
 the above; i.e., instead of the `with` functions, the corresponding
@@ -469,7 +474,7 @@ the default marshaller is `void-`.
     
 As an example, consider
 
-```
+```haskell
 {#fun notebook_query_tab_label_packing as ^
   `(NotebookClass nb, WidgetClass cld)' => 
   {notebook `nb'                , 
@@ -481,14 +486,14 @@ As an example, consider
 
 which results in the Haskell type signature
 
-```
+```haskell
 notebookQueryTabLabelPacking :: (NotebookClass nb, WidgetClass cld)
 			     => nb -> cld -> IO (Bool, Bool, PackType)
 ```
 
 which binds the following C function:
 
-```
+```c
 void gtk_notebook_query_tab_label_packing (GtkNotebook *notebook,
 					   GtkWidget   *child,
 					   gboolean    *expand,
@@ -499,32 +504,32 @@ void gtk_notebook_query_tab_label_packing (GtkNotebook *notebook,
 
 ## Get Hooks
     
-```
-{#get *apath*#}
+```haskell
+{#get apath#}
 ```
 
 A get hook supports accessing a member value of a C structure.  The
 hook itself yields a function that, when given the address of a
 structure of the right type, performs the structure access.  The
 member that is to be extracted is specified by the access path
-`*apath*`.  Access paths are formed as follows (following a subset of
+`apath`.  Access paths are formed as follows (following a subset of
 the C expression syntax):
 
  * The root of any access path is a simple identifier, which denotes
    either a type name or `struct` tag.
         
- * An access path of the form `**apath*` denotes dereferencing of the
-   pointer yielded by accessing the access path `*apath*`.
+ * An access path of the form `*apath` denotes dereferencing of the
+   pointer yielded by accessing the access path `apath`.
         
- * An access path of the form `*apath*.*cid*` specifies that the value
-   of the `struct` member called `*cid*` should be accessed.
+ * An access path of the form `apath.cid` specifies that the value
+   of the `struct` member called `cid` should be accessed.
         
- * Finally, an access path of the form `*apath*->*cid*`, as in C,
+ * Finally, an access path of the form `apath->cid`, as in C,
    specifies a combination of dereferencing and member selection.
         
 For example, we may have
 
-```
+```haskell
 visualGetType              :: Visual -> IO VisualType
 visualGetType (Visual vis)  = liftM cToEnum $ {#get Visual->type#} vis
 ```
@@ -532,8 +537,8 @@ visualGetType (Visual vis)  = liftM cToEnum $ {#get Visual->type#} vis
 
 ## Set Hooks
     
-```
-{#set *apath*#}
+```haskell
+{#set apath#}
 ```
 
 Set hooks are formed in the same way as get hooks, but yield a
@@ -541,46 +546,45 @@ function that assigns a value to a member of a C structure.  These
 functions expect a pointer to the structure as the first and the value
 to be assigned as the second argument.  For example, we may have
 
-```
+```haskell
 {#set sockaddr_in.sin_family#} addr_in (cFromEnum AF_NET)
 ```
 
 
 ## Pointer Hooks
     
-```
-{#pointer [*] *cid* [as *hsid*] [foreign | stable] [newtype | -&gt;
-*hsid2*] [nocode]#}
+```haskell
+{#pointer [*] cid [as hsid] [foreign | stable] [newtype | -> hsid2] [nocode]#}
 ```
 
 A pointer hook facilitates the mapping of C to Haskell pointer types.
 In particular, it enables the use of `ForeignPtr` and `StablePtr`
 types and defines type name translations for pointers to non-basic
 types.  In general, such a hook establishes an association between the
-C type `*cid*` or `**cid*` and the Haskell type `*hsid*`, where the
-latter defaults to `*cid*` if not explicitly given.  The identifier
-`*cid*` will usually be a type name, but in the case of `**cid*` may
+C type `cid` or `*cid` and the Haskell type `hsid`, where the
+latter defaults to `cid` if not explicitly given.  The identifier
+`cid` will usually be a type name, but in the case of `*cid` may
 also be a struct, union, or enum tag.  If both a type name and a tag
 of the same name are available, the type name takes precedence.
 Optionally, the Haskell representation of the pointer can be by a
 `ForeignPtr` or `StablePtr` instead of a plain `Ptr`.  If the
-`newtype` tag is given, the Haskell type `*hsid*` is defined as a
+`newtype` tag is given, the Haskell type `hsid` is defined as a
 `newtype` rather than a transparent type synonym.  In case of a
 `newtype`, the type argument to the Haskell pointer type will be
-`*hsid*`, which gives a cyclic definition, but the type argument is
+`hsid`, which gives a cyclic definition, but the type argument is
 here really only used as a unique type tag.  Without `newtype`, the
 default type argument is `()`, but another type can be specified after
-the symbol `-&gt;`.
+the symbol `->`.
     
 For example, we may have
 
-```
+```haskell
 {#pointer *GtkObject as Object newtype#}
 ```
 
 This will generate a new type `Object` as follows:
 
-```
+```haskell
 newtype Object = Object (Ptr Object)
 ```
 
@@ -590,13 +594,13 @@ encapsulated pointer.  The latter is achieved by `c2hs` as follows.
 The tool remembers the association of the C type `*GtkObject` with the
 Haskell type `Object`, and so, it generates for the C function
 
-```
+```c
 void gtk_unref_object (GtkObject *obj);
 ```
 
 the import declaration
 
-```
+```haskell
 foreign import gtk_unref_object :: Object -> IO ()
 ```
 
@@ -609,7 +613,7 @@ However, as the Haskell FFI does not permit to directly pass
 type `Ptr HsName` in this case, where `HsName` is the Haskell name of
 the type.  So, if we modify the above declaration to be
 
-```
+```haskell
 {#pointer *GtkObject as Object foreign newtype#}
 ```
 
@@ -617,34 +621,34 @@ the type `Ptr Object` will be used instead of a plain `Object` in
 import declarations; i.e., the previous `import` declaration will
 become
 
-```
+```haskell
 foreign import gtk_unref_object :: Ptr Object -> IO ()
 ```
 
 To simplify the required marshalling code for such pointers, the tool
 automatically generates a function
 
-```
+```haskell
 withObject :: Object -> (Ptr Object -> IO a) -> IO a
 ```
 
 As an example that does not represent the pointer as an abstract type,
 consider the C type declaration:
 
-```
+```c
 typedef struct {int x, y;} *point;
 ```
 
 We can represent it in Haskell as
 
-```
+```haskell
 data Point = Point {x :: Int, y :: Int}
 {#pointer point as PointPtr -> Point#}
 ```
 
 which will translate to
 
-```
+```haskell
 data Point = Point {x :: Int, y :: Int}
 type PointPtr = Ptr Point
 ```
@@ -658,27 +662,27 @@ generated by `c2hs` (i.e., where there are no `.chi` files).
     
 > **Restriction**
 >
-> The name `*cid*` cannot be a basic C type (such as `int`), it must
+> The name `cid` cannot be a basic C type (such as `int`), it must
 > be a defined name.
       
 
 ## Class Hooks
     
-```
-{#class [*hsid1* =>] *hsid2* *hsid3*#}
+```haskell
+{#class [hsid1 =>] hsid2 hsid3#}
 ```
 
 Class hooks facilitate the definition of a single inheritance class
 hierachy for external pointers including up and down cast
 functionality.  This is meant to be used in cases where the objects
 referred to by the external pointers are order in such a hierachy in
-the external API - such structures are encountered in C libraries that
+the external API &mdash; such structures are encountered in C libraries that
 provide an object-oriented interface.  Each class hook rewrites to a
 class declaration and one or more instance declarations.
     
 All classes in a hierarchy, except the root, will have a superclass
-identified by `*hsid1*`.  The new class is given by `*hsid2*` and the
-corresponding external pointer is identified by `*hsid3*`.  Both the
+identified by `hsid1`.  The new class is given by `hsid2` and the
+corresponding external pointer is identified by `hsid3`.  Both the
 superclass and the pointer type must already have been defined by
 binding hooks that precede the class hook.
     
@@ -690,17 +694,17 @@ Haskell's usual restrictions regarding overlapping instance
 declarations apply.
     
 The newly defined class has two members whose names are derived from
-the type name `*hsid3*`.  The name of first member is derived from
-`*hsid3*` by converting the first character to lower case.  This
+the type name `hsid3`.  The name of first member is derived from
+`hsid3` by converting the first character to lower case.  This
 function casts from any superclass to the current class.  The name of
-the second member is derived by prefixing `*hsid3*` with the `from`.
+the second member is derived by prefixing `hsid3` with the `from`.
 It casts from the current class to any superclass.  A class hook
 generates an instance for the pointer in the newly defined class as
 well as in all its superclasses.
     
 As an example, consider
 
-```
+```haskell
 {#pointer *GtkObject newtype#}
 {#class GtkObjectClass GtkObject#}
 
@@ -713,7 +717,7 @@ the `GtkWidgetClass` as well as for the `GtkObjectClass`.
     
 
 ## CPP Directives and Inline C Code
-    
+
 A Haskell binding module may include arbitrary C pre-processor
 directives using the standard C syntax.  The directives are used in
 two ways: Firstly, they are included in the C header file generated by
@@ -733,15 +737,15 @@ Pre-processor directives may encompass the `#include` directive, which
 can be used instead of specifying a C header file as an argument to
 `c2hs`.  In particular, this enables the simultaneous use of multiple
 header files without the need to provide a custom header file that
-binds them together.  If a header file `*lib*.h` is specified as an
+binds them together.  If a header file `lib.h` is specified as an
 argument to `c2hs`, the tool will emit the directive `#include
-"*lib*.h"` into the generated C header before any other CPP directive
+"lib.h"` into the generated C header before any other CPP directive
 or inline C code.
     
 As an artificial example of these features consider the following
 code:
 
-```
+```haskell
 #define VERSION 2
 
 #if (VERSION == 1)
@@ -769,40 +773,40 @@ code that declares a C prototype for `fooC`.
 >      
 > Inline C code can currently not contain any code blocks; i.e., only
 > declarations as typically found in header files may be included.
-      
+
 
 ## Grammar Rules
     
 The following grammar rules define the syntax of binding hooks:
 
 ```
-hook     -> `{#' inner `#}'
-inner    -> `import' ['qualified'] ident
-          | `context' ctxt
-          | `type' ident
-          | `sizeof' ident
-          | `enum' idalias trans [`with' prefix] [deriving]
-          | `call' [`pure'] [`unsafe'] idalias
-          | `fun' [`pure'] [`unsafe'] idalias parms
-          | `get' apath
-          | `set' apath
-          | `pointer' ['*'] idalias ptrkind
-          | `class' [ident `=>'] ident ident
+hook     -> '{#' inner '#}'
+inner    -> 'import' ['qualified'] ident
+          | 'context' ctxt
+          | 'type' ident
+          | 'sizeof' ident
+          | 'enum' idalias trans ['with' prefix] [deriving]
+          | 'call' ['pure'] ['unsafe'] idalias
+          | 'fun' ['pure'] ['unsafe'] idalias parms
+          | 'get' apath
+          | 'set' apath
+          | 'pointer' ['*'] idalias ptrkind
+          | 'class' [ident '=>'] ident ident
 
-ctxt     -> [`lib' `=' string] [prefix]
-idalias  -> ident [(`as' ident | `^')]
-prefix   -> `prefix' `=' string
-deriving -> `deriving' `(' ident_1 `,' ... `,' ident_n `)'
-parms    -> [verbhs `=>'] `{' parm_1 `,' ... `,' parm_n `}' `->' parm
-parm     -> [ident_1 [`*' | `-']] verbhs [`&amp;'] [ident_2 [`*'] [`-']]
+ctxt     -> ['lib' '=' string] [prefix]
+idalias  -> ident [('as' ident | '^')]
+prefix   -> 'prefix' '=' string
+deriving -> 'deriving' '(' ident_1 ',' ... ',' ident_n ')'
+parms    -> [verbhs '=>'] '{' parm_1 ',' ... ',' parm_n '}' '->' parm
+parm     -> [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
 apath    -> ident
-          | `*' apath
-          | apath `.' ident
-          | apath `->' ident
-trans    -> `{' alias_1 `,' ... `,' alias_n `}'
-alias    -> `underscoreToCase' | `upcaseFirstLetter' | `downcaseFirstLetter'
-          | ident `as' ident
-ptrkind  -> [`foreign' | `stable'] ['newtype' | '->' ident]
+          | '*' apath
+          | apath '.' ident
+          | apath '->' ident
+trans    -> '{' alias_1 ',' ... ',' alias_n '}'
+alias    -> 'underscoreToCase' | 'upcaseFirstLetter' | 'downcaseFirstLetter'
+          | ident 'as' ident
+ptrkind  -> ['foreign' | 'stable'] ['newtype' | '->' ident]
 ```
 
 Identifier `ident` follow the lexis of Haskell.  They may be enclosed
@@ -812,11 +816,11 @@ in single quotes to disambiguate them from `c2hs` keywords.
 
 # Bug Reports and Suggestions
   
-There is a tracker for bugs and feature requests:
-<http://hackage.haskell.org/trac/c2hs/>.  Alternatively if you prefer
+Bugs and feature requests can be reported via the GitHub issues tracker:
+<https://github.com/haskell/c2hs/issues>.  Alternatively if you prefer
 email please send your bug reports and suggestions to the `c2hs` List
 `c2hs@haskell.org`.
-  
+
 A good bug report contains information on the used operating system
 and Haskell compiler as well as the version of `c2hs` that you have
 been using.  You can obtain the version information by running `c2hs
