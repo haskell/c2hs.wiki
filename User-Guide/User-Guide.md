@@ -13,8 +13,6 @@ functions -- they are expanded by the interfacing tool in dependence
 on information from the corresponding C header file.  Another
 noteworthy property is the lightweight nature of the approach.
 
-----
-
 More background information is available in a research paper
 discussing `c2hs`, which is at
 <http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs>.  However,
@@ -32,6 +30,6 @@ function hooks and conditional compilation.
 
 ----
 
-# Copyright
+### Copyright
 
-`c2hs` is Copyright (C) [1999..2005] Manuel M. T. Chakravarty
+`c2hs` is Copyright &copy; (1999-2005) Manuel M. T. Chakravarty

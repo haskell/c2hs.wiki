@@ -11,7 +11,7 @@ available for different operating systems:
  * [Debian](http://packages.debian.org/search?keywords=c2hs)
 
 
-## What Do I Need?
+### What Do I Need?
 
 Apart from the source code (available from
 [this GitHub repository](https://github.com/haskell/c2hs)), you need a
@@ -27,7 +27,7 @@ you find at your nearest sunsite or Linux mirror or at
 the tools are probably already installed.
 
 
-## I Got Everything, and Now?
+### I Got Everything, and Now?
 
 The short answer is
 

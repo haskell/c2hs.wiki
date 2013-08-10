@@ -2,7 +2,7 @@ Let's have a brief look at how to call the tool and how to use the
 generated interfaces.
 
 
-## Usage of `c2hs`
+### Usage of `c2hs`
 
 `c2hs` is implemented by the executable `c2hs`. The simplest form of
 usage is
@@ -94,7 +94,7 @@ such options are admissible.  Paths specified later are searched
 first.
 
 
-## Compilation of a Generated Haskell API
+### Compilation of a Generated Haskell API
 
 `c2hs` comes with a marshalling library, called `C2HS`, which needs to
 be explicitly imported into Haskell binding modules.  The library

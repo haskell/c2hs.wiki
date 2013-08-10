@@ -2,7 +2,7 @@ Important changes (especially those affecting the semantics of the
 tool) are documented in the following.
 
 
-## Version 0.15.1 "Rainy Days"
+### Version 0.15.1 "Rainy Days"
 
  * New C parser that can parse all of C99 and GNU C
 
@@ -20,7 +20,7 @@ tool) are documented in the following.
     - embedded arrays size calculated correctly
 
 
-## Version 0.14.5 "Travelling Lightly"
+### Version 0.14.5 "Travelling Lightly"
 
  * Added `nocode` directive to pointer hooks
 
@@ -45,7 +45,7 @@ tool) are documented in the following.
  * Cabal build system
 
 
-## Version 0.13.6 "Pressing Forward"
+### Version 0.13.6 "Pressing Forward"
 
  * Works with GHC 6.4 and Cabal packages
 
@@ -76,7 +76,7 @@ tool) are documented in the following.
    improved performance significantly.
 
 
-## Version 0.12.1 "Springtime"
+### Version 0.12.1 "Springtime"
 
  * Removed support for deprecated `C2HS` interface and for old
    versions of the FFI libraries
@@ -88,7 +88,7 @@ tool) are documented in the following.
  * Builds on Mac OS X thanks to a patch by Sean Seefried
 
 
-## Version 0.11.5 "Powder Snow"
+### Version 0.11.5 "Powder Snow"
 
  * Bug fixes
 
@@ -113,7 +113,7 @@ tool) are documented in the following.
    (i.e., we now read the binding module first)
 
 
-## Version 0.10.17 "Altocumulus Stratiformis Perlucidus Undulatus"
+### Version 0.10.17 "Altocumulus Stratiformis Perlucidus Undulatus"
 
  * Worked around a bug in GHC 5.04.1
 
@@ -147,7 +147,7 @@ tool) are documented in the following.
  * Added `class` hooks
 
 
-## Version 0.9.9 "Blue Ginger"
+### Version 0.9.9 "Blue Ginger"
 
  * Bug fixes
 
@@ -174,7 +174,7 @@ tool) are documented in the following.
  * Adapted to GHC 5.0
 
 
-## Version 0.8.2 "Gentle Moon"
+### Version 0.8.2 "Gentle Moon"
 
  * Adaptation layer for legacy `StablePtr` interface
 
@@ -185,7 +185,7 @@ tool) are documented in the following.
  * Added support for gcc's `__builtin_va_list`
 
 
-## Version 0.8.1 "Gentle Moon"
+### Version 0.8.1 "Gentle Moon"
 
  * Library adapted to New FFI; the old interface can still be used by
    importing `C2HSDeprecated`
@@ -193,7 +193,7 @@ tool) are documented in the following.
  * FFI Library specification added to the documentation
 
 
-## Version 0.7.10 "Afterthought"
+### Version 0.7.10 "Afterthought"
 
  * CygWin support; based on suggestions by Anibal Maffioletti
    Rodrigues de DEUS `anibaldedeus@email.com`
@@ -201,7 +201,7 @@ tool) are documented in the following.
  * `IntConv` instances for `Int8`, `Word8`, and `Char`
 
 
-## Version 0.7.9 "Afterthought"
+### Version 0.7.9 "Afterthought"
 
  * Debugged the stripping of prefixes from enumerators; prefixes are
    now generally stripped, independent of whether they can be stripped
@@ -211,24 +211,24 @@ tool) are documented in the following.
    This breaks source compatibility with previous versions.
 
 
-## Version 0.7.8
+### Version 0.7.8
 
  * Provisional support for GHC 4.08
 
  * Corrected constant folding
 
 
-## Version 0.7.7
+### Version 0.7.7
 
  * Ignores any occurrence of `#pragma`.
 
 
-## Version 0.7.6
+### Version 0.7.6
 
  * Bug fixes and support for `long long`.
 
 
-## Version 0.7.5
+### Version 0.7.5
 
  * This is mainly a bug fix release.  In particular, the space
    behaviour of `c2hs` has been significantly improved.
