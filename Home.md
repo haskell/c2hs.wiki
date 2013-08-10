@@ -1,4 +1,4 @@
 Welcome to the c2hs wiki!
 
- * [Tutorial](/wiki/Tutorial)
+ * [Tutorial](/haskell/c2hs/wiki/Tutorial)
 
