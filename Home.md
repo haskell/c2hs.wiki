@@ -21,36 +21,37 @@ no longer under active development, but its successor,
    supports marshaller arguments and alignof hooks among some other
    changes.
 
-* [3 May 2010] Duncan Coutts just released version 0.16.2, which works
-  with GHC 6.12.
+ * [3 May 2010] Duncan Coutts just released version 0.16.2, which
+   works with GHC 6.12.
 
-* [28 February 2009] Duncan Coutts just released version 0.16.0
-  "Crystal Seed", which uses the new package Language.C that Benedikt
-  Huber recently extracted from C->Haskell's code base. Moreover, it
-  has better support for OS X, implements enum hooks, and had several
-  bugs fixed.
+ * [28 February 2009] Duncan Coutts just released version 0.16.0
+   "Crystal Seed", which uses the new package Language.C that Benedikt
+   Huber recently extracted from C->Haskell's code base. Moreover, it
+   has better support for OS X, implements enum hooks, and had several
+   bugs fixed.
 
-* [24 November 2007] Duncan Coutts just released version 0.15.1 "Rainy
-  Days". This release builds with GHC 6.4 through to 6.8 and also
-  properly supports OpenBSD and Windows. Moreover, the documentation
-  has been updated.
+ * [24 November 2007] Duncan Coutts just released version 0.15.1
+   "Rainy Days". This release builds with GHC 6.4 through to 6.8 and
+   also properly supports OpenBSD and Windows. Moreover, the
+   documentation has been updated.
 
-* [31 August 2007] Duncan Coutts just released version 0.15.0 "Rainy
-  Days". This release includes Duncan's new parser with excellent gcc
-  compatibility and an improved build system.
+ * [31 August 2007] Duncan Coutts just released version 0.15.0 "Rainy
+   Days". This release includes Duncan's new parser with excellent gcc
+   compatibility and an improved build system.
 
-* [2 January 2006] Updated the the C->Haskell darcs repository with
-  modifications by Ganesh Sittampalam to fix a problem when pulling on
-  windows/cygwin.
+ * [2 January 2006] Updated the the C->Haskell darcs repository with
+   modifications by Ganesh Sittampalam to fix a problem when pulling
+   on windows/cygwin.
 
-* [14 May 2006] The C->Haskell darcs repository moved to
-  darcs.haskell.org and Duncan Coutts is now a second maintainer of
-  the tool. (He's the one who heroically rewrote C->Haskell's parser.)
+ * [14 May 2006] The C->Haskell darcs repository moved to
+   darcs.haskell.org and Duncan Coutts is now a second maintainer of
+   the tool. (He's the one who heroically rewrote C->Haskell's
+   parser.)
 
-* [12 December 2005] Source release 0.14.5 brings in addition to bug
-  fixes support for typedef'ed pointers to structs/unions (thanks to
-  Jelmer Vernooij) and enables to suppress code generation for pointer
-  hooks with a nocode directive.
+ * [12 December 2005] Source release 0.14.5 brings in addition to bug
+   fixes support for typedef'ed pointers to structs/unions (thanks to
+   Jelmer Vernooij) and enables to suppress code generation for
+   pointer hooks with a nocode directive.
 
 Currently, the `c2hs` compiler is available for the Glasgow Haskell
 Compiler only. However, the only extension needed over Haskell 98 and
