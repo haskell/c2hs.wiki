@@ -17,6 +17,9 @@ no longer under active development, but its successor,
 
 ### News
 
+ * [11 August 2013] Release of version 0.16.5, which works with
+   GHC 7.6.3.
+
  * [24 April 2011] Duncan Coutts just released version 0.16.3. It
    supports marshaller arguments and alignof hooks among some other
    changes.
