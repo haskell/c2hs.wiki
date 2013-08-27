@@ -34,7 +34,7 @@ the generated Haskell code;
 
 3. a `c2hs` interface file `Lib.chi` that is used by other binding
 modules that import `Lib.hs` using an import hook (see the
-[section on import hooks](#import-hooks) for details).
+[section on import hooks](/haskell/c2hs/wiki/Implementation%20of%20Haskell%20Binding%20Modules#import-hooks) for details).
 
 The executable `c2hs` has a couple more options:
 
