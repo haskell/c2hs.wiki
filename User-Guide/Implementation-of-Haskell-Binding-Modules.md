@@ -118,10 +118,12 @@ using `Storable.sizeOf`.
 Rewrite the C enumeration called `cid` into a Haskell data type
 declaration, which is made an instance of `Enum` such that the
 ordinals match those of the enumeration values in C.  This takes
-explicit enumeration values in the C definitions into account.  If
-`hsid` is given, this is the name of the Haskell data type.  The
-identifiers `clid1` to `clidn` are added to the deriving clause of the
-Haskell type.
+explicit enumeration values in the C definitions into account.
+Anonymous C enumerations can be handled by allowing the identifier
+`cid` to take one of the C enumeration value names instead of an enumeration
+type name.  If `hsid` is given, this is the name of the Haskell data type.
+The identifiers `clid1` to `clidn` are added to the deriving clause of
+the Haskell type.
 
 By default, the names of the C enumeration are used for the
 constructors in Haskell.  If `alias1` is `underscoreToCase`, the
