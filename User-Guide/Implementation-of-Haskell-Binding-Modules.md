@@ -327,7 +327,11 @@ member that is to be extracted is specified by the access path
 the C expression syntax):
 
  * The root of any access path is a simple identifier, which denotes
-   either a type name or `struct` tag.
+   either a type name or `struct` tag.  In order to disambiguate between
+   type names and `struct` tags, the keyword `struct` may be inserted
+   before the identifier: with the `struct` keyword, the tag namespace
+   is searched before the type name namespace; without `struct`, the
+   type name namespace is searched first.
 
  * An access path of the form `*apath` denotes dereferencing of the
    pointer yielded by accessing the access path `apath`.
