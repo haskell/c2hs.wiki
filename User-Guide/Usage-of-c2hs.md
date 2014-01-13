@@ -43,11 +43,13 @@ Usage: c2hs [ option... ] [header-file] binding-file
 
   -C CPPOPTS   --cppopts=CPPOPTS    pass CPPOPTS to the C preprocessor
   -c CPP       --cpp=CPP            use executable CPP to invoke C preprocessor
+  -n           --no-gnu             suppress GNU preprocessor symbols
+  -b           --no-blocks          suppress MacOS __BLOCKS__ preprocessor symbol
   -d TYPE      --dump=TYPE          dump internal information (for debugging)
   -h, -?       --help               brief help (the present message)
   -i INCLUDE   --include=INCLUDE    include paths for .chi files
   -k           --keep               keep pre-processed C header
-  -l           --copy-library       copy 'C2HS' library module in
+  -l           --copy-library       copy `C2HS' library module in
   -o FILE      --output=FILE        output result to FILE (should end in .hs)
   -p PLATFORM  --platform=PLATFORM  platform to use for cross compilation
   -t PATH      --output-dir=PATH    place generated files in PATH
@@ -59,8 +61,9 @@ The dump TYPE can be
   trace   -- trace compiler phases
   genbind -- trace binding generation
   ctrav   -- trace C declaration traversal
-  chs     -- dump the binding file (adds '.dump' to the name)
+  chs     -- dump the binding file (adds `.dump' to the name)
 PLATFORM can be x86_64-linux, i686-linux, m68k-palmos
+  (default is x86_64-linux)
 ```
 
 The most useful of these is probably `--cppopts=` (or `-C`).  If the C
@@ -93,6 +96,14 @@ where `INCLUDE` is a colon-separated list of directories.  Multiple
 such options are admissible.  Paths specified later are searched
 first.
 
+The `-n` (`--no-gnu`) and `-b` (`--no-blocks`) are used to deal with two
+different preprocessor issues on different platforms.  The `-n` option
+causes the GNU preprocessor symbols `__GNUC__`, `__GNUC_MINOR__` and
+`__GNUC_PATCHLEVEL__` to be undefined during preprocessing of includes
+files generated from binding modules, and the `-b` option causes the
+MacOS preprocessor symbol `__BLOCKS__` to be undefined.  (This second
+option is needed to deal with MacOS header files that contain syntactic
+extensions that aren't supported by the C parser used in C2HS.)
 
 ### Compilation of a Generated Haskell API
 
