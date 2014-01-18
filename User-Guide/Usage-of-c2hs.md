@@ -104,13 +104,3 @@ files generated from binding modules, and the `-b` option causes the
 MacOS preprocessor symbol `__BLOCKS__` to be undefined.  (This second
 option is needed to deal with MacOS header files that contain syntactic
 extensions that aren't supported by the C parser used in C2HS.)
-
-### Compilation of a Generated Haskell API
-
-`c2hs` comes with a marshalling library, called `C2HS`, which needs to
-be explicitly imported into Haskell binding modules.  The library
-contains functions that users might use explicitly, but also functions
-that `c2hs` will generate for some classes of bindings.  The library
-takes the form of a single Haskell module, which `c2hs` places in the
-same directory as the generated binding whenever it is given the
-`--copy-library` (or `-l`) option.
