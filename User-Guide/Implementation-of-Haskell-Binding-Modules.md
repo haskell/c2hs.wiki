@@ -267,11 +267,11 @@ is given.  The out marshaller for function arguments is by default
 `void-`. The defaults for the in marshallers for function arguments
 are as follows:
 
- * `Bool` and integral C type (including chars): `cFromBool`
+ * `Bool` and integral C type (including chars): `fromBool`
 
- * Integral Haskell and integral C type: `cIntConv`
+ * Integral Haskell and integral C type: `fromIntegral`
 
- * Floating Haskell and floating C type: `cFloatConv`
+ * Floating Haskell and floating C type: `realToFrac`
 
  * `String` and `char*`: `withCString*`
 
@@ -279,16 +279,28 @@ are as follows:
 
  * `T` and `T*`: `with*`
 
- * `T` and `T*` where `T` is an integral type: `withIntConv*`
+ * `T` and `T*` where `T` is an integral type: `(with . fromIntegral)*`
 
- * `T` and `T*` where `T` is a floating type: `withFloatConv*`
+ * `T` and `T*` where `T` is a floating type: `(with . realToFrac)*`
 
- * `Bool` and `T*` where `T` is an integral type: `withFromBool*`
+ * `Bool` and `T*` where `T` is an integral type: `(with . fromBool)*`
+
+ * enumerated types define with `enum` hooks: `fromIntegral . fromEnum`
+
+ * naked and `newtype` pointers defined with `pointer` hooks: `id`
+
+ * foreign pointers defined with `pointer` hooks: `withForeignPtr*`
+
+ * foreign `newtype` pointers defined with `pointer` hooks:
+   `withPointerType*`, where *PointerType* is the Haskell type name
+   defined by the `pointer` hook.
 
 The defaults for the out marshaller of the result are the converse of
 the above; i.e., instead of the `with` functions, the corresponding
 `peek` functions are used.  Moreover, when the Haskell type is `()`,
-the default marshaller is `void-`.
+the default marshaller is `void-`.  (For foreign pointer hooks, the default
+out marshaller is `newForeignPtr_` and for foreign `newtype` pointers, it is
+`newForeignPtr_ >=> (return . PointerType)`.)  
 
 As an example, consider
 
