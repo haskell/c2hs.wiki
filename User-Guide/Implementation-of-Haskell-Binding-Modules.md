@@ -113,6 +113,11 @@ not admissible.  The size of primitive types can always be obtained
 using `Storable.sizeOf`.
 
 
+### Alignof Hooks
+
+**TODO**
+
+
 ### Enumeration Hooks
 
 ```c2hs
@@ -385,6 +390,16 @@ to be assigned as the second argument.  For example, we may have
 ```
 
 
+### Field Hooks
+
+**TODO**
+
+
+### Offsetof Hooks
+
+**TODO**
+
+
 ### Pointer Hooks
 
 ```c2hs
@@ -618,11 +633,14 @@ inner    -> 'import' ['qualified'] ident
           | 'context' ctxt
           | 'type' ident
           | 'sizeof' ident
+          | 'alignof' ident
           | 'enum' idalias trans ['with' prefix] [deriving]
           | 'call' ['pure'] ['unsafe'] idalias
           | 'fun' ['pure'] ['unsafe'] idalias parms
           | 'get' apath
           | 'set' apath
+          | 'field' access apath
+          | 'offsetof' apath
           | 'pointer' ['*'] idalias ptrkind
           | 'class' [ident '=>'] ident ident
 
@@ -632,6 +650,8 @@ prefix   -> 'prefix' '=' string
 deriving -> 'deriving' '(' ident_1 ',' ... ',' ident_n ')'
 parms    -> [verbhs '=>'] '{' parm_1 ',' ... ',' parm_n '}' '->' parm
 parm     -> [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
+access   -> 'get'
+          | 'set'
 apath    -> ident
           | '*' apath
           | apath '.' ident
