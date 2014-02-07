@@ -110,12 +110,27 @@ gIntSize  = {#sizeof gint#}
 
 The type must be a defined type, primitive types, such as `int`, are
 not admissible.  The size of primitive types can always be obtained
-using `Storable.sizeOf`.
+using `Foreign.Storable.sizeOf`.
 
 
 ### Alignof Hooks
 
-**TODO**
+```c2hs
+{#alignof ident#}
+```
+
+An alignof hooks maps a C type to its alignment constraint in bytes, i.e.
+it returns the smallest *n* such that values of type `ident` are stored at
+addresses divisible by *n*.  As an example, consider
+
+```c2hs
+gIntAlign :: Int
+gIntAlign  = {#alignof gint#}
+```
+
+The type must be a defined type, primitive types, such as `int`, are
+not admissible.  The size of primitive types can always be obtained
+using `Foreign.Storable.alignment`.
 
 
 ### Enumeration Hooks
@@ -390,14 +405,21 @@ to be assigned as the second argument.  For example, we may have
 ```
 
 
-### Field Hooks
-
-**TODO**
-
-
 ### Offsetof Hooks
 
-**TODO**
+```c2hs
+{#offsetof apath#}
+```
+
+An offsetof hook calculates the byte offset of a field in a structure
+accessed by the given access path.  For example,
+
+```c2hs
+{#offsetof struct_t->somefield#}
+```
+
+calculates the buye offset of field `somefield` within the structure
+identified by the name `struct_t`.
 
 
 ### Pointer Hooks
@@ -639,7 +661,6 @@ inner    -> 'import' ['qualified'] ident
           | 'fun' ['pure'] ['unsafe'] idalias parms
           | 'get' apath
           | 'set' apath
-          | 'field' access apath
           | 'offsetof' apath
           | 'pointer' ['*'] idalias ptrkind
           | 'class' [ident '=>'] ident ident
@@ -650,8 +671,6 @@ prefix   -> 'prefix' '=' string
 deriving -> 'deriving' '(' ident_1 ',' ... ',' ident_n ')'
 parms    -> [verbhs '=>'] '{' parm_1 ',' ... ',' parm_n '}' '->' parm
 parm     -> [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
-access   -> 'get'
-          | 'set'
 apath    -> ident
           | '*' apath
           | apath '.' ident
