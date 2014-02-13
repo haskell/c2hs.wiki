@@ -145,6 +145,10 @@ Rewrite the C enumeration called `cid` into a Haskell data type
 declaration, which is made an instance of `Enum` such that the
 ordinals match those of the enumeration values in C.  This takes
 explicit enumeration values in the C definitions into account.
+Enumeration values that alias other values within the same enumeration
+are elided, to avoid overlapping clauses in the `fromEnum` definition
+in the generated Haskell code.
+
 Anonymous C enumerations can be handled by allowing the identifier
 `cid` to take one of the C enumeration value names instead of an enumeration
 type name.  If `hsid` is given, this is the name of the Haskell data type.
