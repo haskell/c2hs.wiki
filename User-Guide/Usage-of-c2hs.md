@@ -43,8 +43,6 @@ Usage: c2hs [ option... ] [header-file] binding-file
 
   -C CPPOPTS   --cppopts=CPPOPTS    pass CPPOPTS to the C preprocessor
   -c CPP       --cpp=CPP            use executable CPP to invoke C preprocessor
-  -n           --no-gnu             suppress GNU preprocessor symbols
-  -b           --no-blocks          suppress MacOS __BLOCKS__ preprocessor symbol
   -d TYPE      --dump=TYPE          dump internal information (for debugging)
   -h, -?       --help               brief help (the present message)
   -i INCLUDE   --include=INCLUDE    include paths for .chi files
@@ -96,11 +94,4 @@ where `INCLUDE` is a colon-separated list of directories.  Multiple
 such options are admissible.  Paths specified later are searched
 first.
 
-The `-n` (`--no-gnu`) and `-b` (`--no-blocks`) are used to deal with two
-different preprocessor issues on different platforms.  The `-n` option
-causes the GNU preprocessor symbols `__GNUC__`, `__GNUC_MINOR__` and
-`__GNUC_PATCHLEVEL__` to be undefined during preprocessing of includes
-files generated from binding modules, and the `-b` option causes the
-MacOS preprocessor symbol `__BLOCKS__` to be undefined.  (This second
-option is needed to deal with MacOS header files that contain syntactic
-extensions that aren't supported by the C parser used in C2HS.)
+*Note*: the MacOS preprocessor symbol `__BLOCKS__` is always forced to be undefined for the processing of headers included in CHS files.  (This is needed to deal with MacOS header files that contain syntactic extensions that aren't supported by the C parser used in C2HS.)
