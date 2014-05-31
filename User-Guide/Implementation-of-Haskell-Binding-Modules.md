@@ -78,6 +78,15 @@ If a binding module contains a context binding hook, it must be the
 first hook in the module.
 
 
+### "Non-GNU" Hooks
+
+```c2hs
+{#nonGNU#}
+```
+
+A non-GNU hook forces certain GNU-specific preprocessor symbols (`__GNUC__`, `__GNUC_MINOR__` and `__GNUC_PATCHLEVEL__`) to be undefined during the processing of C header files included in a CHS file.
+
+
 ### Type Hooks
 
 ```c2hs
