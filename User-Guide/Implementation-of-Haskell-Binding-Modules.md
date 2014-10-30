@@ -438,7 +438,7 @@ identified by the name `struct_t`.
 ### Pointer Hooks
 
 ```c2hs
-{#pointer [*] cid [as hsid] [foreign | stable] [newtype | -> hsid2] [nocode]#}
+{#pointer [*] cid [as hsid] [foreign [finalizer fcide [as fhsid] ] | stable] [newtype | -> hsid2] [nocode]#}
 ```
 
 A pointer hook facilitates the mapping of C to Haskell pointer types.
@@ -451,8 +451,7 @@ usually be a type name, but in the case of `*cid` may also be a
 struct, union, or enum tag.  If both a type name and a tag of the same
 name are available, the type name takes precedence.  Optionally, the
 Haskell representation of the pointer can be by a `ForeignPtr` or
-`StablePtr` instead of a plain `Ptr`.  If the `newtype` tag is given,
-the Haskell type `hsid` is defined as a `newtype` rather than a
+`StablePtr` instead of a plain `Ptr`.  For pointers of type `ForeignPtr`, a finalizer may be specified -- this is a C function that takes a pointer of the appropriate type and deallocates the previously allocated object. If the `newtype` tag is given, the Haskell type `hsid` is defined as a `newtype` rather than a
 transparent type synonym.  In case of a `newtype`, the type argument
 to the Haskell pointer type will be `hsid`, which gives a cyclic
 definition, but the type argument is here really only used as a unique
@@ -691,7 +690,7 @@ apath    -> ident
 trans    -> '{' alias_1 ',' ... ',' alias_n '}'
 alias    -> 'underscoreToCase' | 'upcaseFirstLetter' | 'downcaseFirstLetter'
           | ident 'as' ident
-ptrkind  -> ['foreign' | 'stable'] ['newtype' | '->' ident]
+ptrkind  -> ['foreign' ['finalizer' idalias] | 'stable'] ['newtype' | '->' ident]
 ```
 
 Identifier `ident` follow the lexis of Haskell.  They may be enclosed
