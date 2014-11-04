@@ -145,7 +145,7 @@ using `Foreign.Storable.alignment`.
 ### Enumeration Hooks
 
 ```c2hs
-{#enum cid [as hsid] {alias1 , ... , aliasn}
+{#enum cid [as hsid] [nocode] {alias1 , ... , aliasn}
   [with prefix = pfx] [add prefix = addpfx]
   [deriving (clid1 , ... , clidn)]#}
 ```
@@ -162,7 +162,11 @@ Anonymous C enumerations can be handled by allowing the identifier
 `cid` to take one of the C enumeration value names instead of an enumeration
 type name.  If `hsid` is given, this is the name of the Haskell data type.
 The identifiers `clid1` to `clidn` are added to the deriving clause of
-the Haskell type.
+the Haskell type.  If the `nocode` keyword is present, the `data` declaration
+for the Haskell enumerated type is omitted and just an `Enum` instance
+declaration is produced.  The Haskell identifier `hsid` can be a single-quote
+delimited piece of Haskell code to allow for the presence of associated types,
+e.g. `'OuterType EnumType'`.
 
 By default, the names of the C enumeration are used for the
 constructors in Haskell.  If `alias1` is `underscoreToCase`, the
