@@ -218,6 +218,15 @@ Here's an example
 ```
 
 
+### Const Hooks
+
+```c2hs
+{#const cid#}
+```
+
+A const hook is a convenient way to access the value of a C #defined constant without needing to define a Haskell enumeration data type.  The hook `{#const MYCONSTANT#}` inserts the value of the C manifest constant `MYCONSTANT` inline into the generated Haskell code.
+
+
 ### Call Hooks
 
 ```c2hs
