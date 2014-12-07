@@ -147,6 +147,7 @@ using `Foreign.Storable.alignment`.
 
 ```c2hs
 {#enum cid [as hsid] [nocode] {alias1 , ... , aliasn}
+  [omit (ident1 , ... , identn)]
   [with prefix = pfx] [add prefix = addpfx]
   [deriving (clid1 , ... , clidn)]#}
 ```
@@ -180,7 +181,7 @@ case correspondingly.  It is also possible to combine
 of the form `cid as hsid`, which map individual C names to Haskell
 names.  Instead of the global prefixes introduced by a context hook,
 a local prefix to be removed `pfx` and a local replacement prefix to
-be added `addpfx` can optionally be specified.
+be added `addpfx` can optionally be specified.  If any C enumeration values should be omitted when generating the Haskell data type, they can be listed in an `omit` clause (this is useful for the common case where a sentinel value counting the total number of enumeration values is included as the last value in a C enumeration).
 
 As an example, consider
 
@@ -701,7 +702,8 @@ apath    -> ident
           | '*' apath
           | apath '.' ident
           | apath '->' ident
-trans    -> '{' alias_1 ',' ... ',' alias_n '}'
+trans    -> '{' alias_1 ',' ... ',' alias_n '}' [omit]
+omit     -> 'omit' '(' ident_1 ',' ... ',' ident_n ')'
 alias    -> 'underscoreToCase' | 'upcaseFirstLetter' | 'downcaseFirstLetter'
           | ident 'as' ident
 ptrkind  -> ['foreign' ['finalizer' idalias] | 'stable'] ['newtype' | '->' ident]
