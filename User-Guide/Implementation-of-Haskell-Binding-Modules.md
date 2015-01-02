@@ -554,6 +554,13 @@ type PointPtr = Ptr Point
 
 and establish a type association between `point` and `PointPtr`.
 
+If the type after the `->` is a parameterized type, it should be included in a backquote-forward quote pair, e.g.
+
+```c2hs
+data Hit2 a b = Hit2 a b
+{#pointer *hit_double as HitEg -> `Hit2 Double [Int]'#}
+```
+
 If the keyword `nocode` is added to the end of a pointer hook, `c2hs`
 will not emit a type declaration.  This is useful when a `c2hs` module
 wants to make use of an existing type declaration in a binding not
