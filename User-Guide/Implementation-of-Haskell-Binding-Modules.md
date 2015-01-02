@@ -348,7 +348,9 @@ the above; i.e., instead of the `with` functions, the corresponding
 `peek` functions are used.  Moreover, when the Haskell type is `()`,
 the default marshaller is `void-`.  (For foreign pointer hooks, the default
 out marshaller is `newForeignPtr_` and for foreign `newtype` pointers, it is
-`newForeignPtr_ >=> (return . PointerType)`.)  
+`newForeignPtr_ >=> (return . PointerType)`.)
+
+As a special case, it is possible to replace one of the input parameter specifications with a single `+` sign.  In this case, the output parameter of the function should be of a pointer type defined using a pointer hook.  In the code generated for the function hook, space for the output object is allocated using the `mallocForeignPtrBytes` function, the corresponding pointer is passed to the C function as a parameter, and the wrapped foreign pointer is returned from the resulting Haskell function.  This exception is provided to support the common use case where a C function is used to fill in values in an allocated structure and the allocated structure is returned to calling code.  Without this facility, a seperate allocation and marshalling step must be written manually by the user.
 
 As an example, consider
 
@@ -697,7 +699,7 @@ idalias  -> ident [('as' ident | '^')]
 prefix   -> 'prefix' '=' string
 deriving -> 'deriving' '(' ident_1 ',' ... ',' ident_n ')'
 parms    -> [verbhs '=>'] '{' parm_1 ',' ... ',' parm_n '}' '->' parm
-parm     -> [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
+parm     -> '+' | [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
 apath    -> ident
           | '*' apath
           | apath '.' ident
