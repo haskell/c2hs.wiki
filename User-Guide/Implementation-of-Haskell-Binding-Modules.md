@@ -325,6 +325,10 @@ are as follows:
 
  * `String` and `char*` with explicit length: `withCStringLen*`
 
+ * `Char` and C `char`: `castCharToCChar`
+
+ * `Char` and C `unsigned char`: `castCharToCUChar`
+
  * `T` and `T*`: `with*`
 
  * `T` and `T*` where `T` is an integral type: `(with . fromIntegral)*`
