@@ -254,7 +254,7 @@ sin  = {#call pure sin as "_sin"#}
 ### Function Hooks
 
 ```c2hs
-{#fun [pure] [unsafe] (cid | variadic cid(ctype1, ..., ctypem) ) [as (hsid | ^)]
+{#fun [pure] [unsafe] (cid | variadic cid[ctype1, ..., ctypem] ) [as (hsid | ^)]
 [ctxt =>] { parm1 , ... , parmn } -> parm
 ```
 
@@ -383,13 +383,13 @@ void gtk_notebook_query_tab_label_packing (GtkNotebook *notebook,
 					   GtkPackType *pack_type);
 ```
 
-The `variadic` keyword is used to specify a binding to a variadic C function, i.e. one that uses a `...` parameter and the `va_args` mechanism to process variant parameter types.  A seperate function hook (and hence a seperate Haskell name) is required for each calling sequence used with the C function.  The C types used for the variant parameters must be listed in parentheses following the name of the C function (note that *only* the variant parameter types need to be given here).  For example:
+The `variadic` keyword is used to specify a binding to a variadic C function, i.e. one that uses a `...` parameter and the `va_args` mechanism to process variant parameter types.  A seperate function hook (and hence a seperate Haskell name) is required for each calling sequence used with the C function.  The C types used for the variant parameters must be listed in square brackets following the name of the C function (note that *only* the variant parameter types need to be given here).  For example:
 
 ```c2hs
-{#fun variadic printf(int) as printi {`String', `Int'} -> `()'#}
+{#fun variadic printf[const char *] as prints {`String', `String'} -> `()'#}
 ```
 
-defines a Haskell function `printi :: String -> Int -> IO ()` that can be called as `printi "Test: %d\n" 123`.
+defines a Haskell function `prints :: String -> String -> IO ()` that can be called as `prints "Test: %s\n" "some text"`.
 
 
 ### Get Hooks
