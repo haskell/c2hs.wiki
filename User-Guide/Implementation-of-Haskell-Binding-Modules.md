@@ -632,6 +632,51 @@ The second class hook generates an instance for `GtkWidget` for both
 the `GtkWidgetClass` as well as for the `GtkObjectClass`.
 
 
+
+### Typedef and default marshaller hooks
+
+A common requirement is to be able to make a link between a given C typedef and a corresponding Haskell type, for example, marshalling C `size_t` values to Haskell `CSize` values.  In these cases, it's convenient for the user to be able to specify default input and output marshallers for these pairs of types to avoid having to give marshallers on individual function hooks.  These capabilities are provided by the `typedef` and `default` hooks.
+
+A `typedef` hook defines an association between a C typedef name and a Haskell type with default identity marshalling:
+
+```c2hs
+{#typedef cid hsid#}
+```
+
+For example:
+
+```c2hs
+{#typedef size_t CSize#}
+{#fun foo {`Int'} -> `CSize'#}
+```
+
+This associates the C typedef `size_t` with the Haskell type `CSize` and permits marshalling of values into and out of functions -- the C function `foo` is defined as
+
+```c
+size_t foo(int n);
+```
+
+Note that the default `id` marshalling produced by a `typedef` hook can lead to type errors in the generated Haskell code.  For more complex marshalling needs, `default` hooks can be used to define default marshallers for different situations.  A `default` hook is of the form:
+
+```c2hs
+{#default (in|out) hsty [ctype] marsh#}
+```
+
+and defines an in or out marshaller between a given Haskell type (type name provided in the "verbatim Haskell" syntax) and a C type (which can either be a simple typedef name or a pointer to a typedef, using a marshaller given as a Haskell function name, optionally followed by a `*` to mark that marshalling happens in the `IO` monad.
+
+For example, the following definitions associate the Haskell `CWchar` type with the C `wchar_t` typedef name (from the standard `wchar.h` header) and defines default in and out marshallers between Haskell strings and `wchar_t` pointers.  These typedef and marshalling definitions allow the `wcscmp` and `wcscat` functions to be defined simply as functions taking and returning Haskell `String` arguments:
+
+```c2hs
+{#typedef wchar_t CWchar#}
+{#default in `String' [wchar_t *] withCWString*#}
+{#default out `String' [wchar_t *] peekCWString*#}
+{#fun wcscmp {`String', `String'} -> `Int'#}
+{#fun wcscat {`String', `String'} -> `String'#}
+```
+ 
+Note that it generally doesn't make much sense to have `default` hooks without a corresponding `typedef` hook.
+
+
 ### CPP Directives and Inline C Code
 
 A Haskell binding module may include arbitrary C pre-processor
@@ -710,6 +755,8 @@ inner    -> 'import' ['qualified'] ident
           | 'offsetof' apath
           | 'pointer' ['*'] idalias ptrkind
           | 'class' [ident '=>'] ident ident
+          | 'typedef' ident ident
+          | 'default' ('in'|'out') verbhs '[' ident [*] ']' ident [*]
 
 ctxt     -> ['lib' '=' string] [prefix]
 idalias  -> ident [('as' ident | '^')]
