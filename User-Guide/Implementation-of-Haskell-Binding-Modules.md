@@ -270,7 +270,7 @@ arguments and one `parm` for the function result.  Each such
 specification `parm` has the form
 
 ```c2hs
-[inmarsh [* | -]] hsty[&] [outmarsh [*] [-]]
+[inmarsh [* | -]] [%]hsty[&] [outmarsh [*] [-]]
 ```
 
 where `hsty` is a Haskell code fragment denoting a Haskell type.  The
@@ -288,7 +288,7 @@ may not contain the symbol `&`.
 
 The `*-` output marshal specification is for monadic actions that must
 be executed but whose results are discarded. This is very useful for
-e.g. checking an error value and throwing an exception if needed.
+e.g. checking an error value and throwing an exception if needed.  The optional `%` possibly preceding the argument type indicates that the argument, which must be a C structure type, is passed bare, i.e. not as a pointer.  This is not possible directly within the Haskell FFI, meaning that an extra wrapper function layer must be generated.  These wrapper functions are written to a `Modul.chs.c` file and must be compiled and linked seperately in order for this wrapping to work.
 
 Both `inmarsh` and `outmarsh` are identifiers of Haskell marshalling
 functions.  By default they are assumed to be pure functions; if they
@@ -763,7 +763,7 @@ idalias  -> ident [('as' ident | '^')]
 prefix   -> 'prefix' '=' string
 deriving -> 'deriving' '(' ident_1 ',' ... ',' ident_n ')'
 parms    -> [verbhs '=>'] '{' parm_1 ',' ... ',' parm_n '}' '->' parm
-parm     -> '+' | [ident_1 ['*' | '-']] verbhs ['&'] [ident_2 ['*'] ['-']]
+parm     -> '+' | [ident_1 ['*' | '-']] ['%'] verbhs ['&'] [ident_2 ['*'] ['-']]
 apath    -> ident
           | '*' apath
           | apath '.' ident
