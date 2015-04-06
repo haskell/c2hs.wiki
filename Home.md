@@ -17,6 +17,32 @@ no longer under active development, but its successor,
 
 ### News
 
+ * [31 March 2015] Version 0.25.2 released
+
+ * [28 March 2015] Version 0.25.1 released
+
+ * [13 March 2015] Version 0.24.1 released
+
+ * [22 February 2015] Version 0.23.1 released
+
+ * [25 January 2015] Version 0.22.1 released
+
+ * [2 January 2015] Version 0.21.1 released
+
+ * [4 December 2014] Version 0.20.1 released
+
+ * [11 November 2014] Version 0.19.1 released
+
+ * [12 September 2014] Version 0.18.2 released
+
+ * [31 August 2014] Version 0.18.1 released
+
+ * [19 April 2014] Version 0.17.2 released
+
+ * [11 April 2014] Version 0.17.1 released
+
+ * [12 March 2014] Version 0.16.6 released
+
  * [11 August 2013] Release of version 0.16.5, which works with
    GHC 7.6.3.
 
