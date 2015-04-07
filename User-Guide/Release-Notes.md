@@ -5,7 +5,7 @@ tool) are documented in the following.
 
  * Test fixes to work with GHC 7.10.1
 
-### Version 0.25.1
+### Version 0.25.1 "Snowmelt"
 
  * Marshalling for C bool values [#128]
 
