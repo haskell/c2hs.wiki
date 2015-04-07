@@ -208,6 +208,24 @@ tool) are documented in the following.
 
  * Migration to GitHub; documentation changes.
 
+### Version 0.16.3
+
+ * Supports marshaller arguments and alignof hooks among some other changes.
+
+### Version 0.16.2
+
+ * Works with GHC 6.12.
+
+### Version 0.16.0 "Crystal Seed"
+
+ * Use the new package Language.C that Benedikt Huber recently extracted from C->Haskell's code base.
+
+ * Support for OS X
+
+ * Implement enum hooks
+
+ * Various bugs fixes
+
 ### Version 0.15.1 "Rainy Days"
 
  * New C parser that can parse all of C99 and GNU C
