@@ -148,7 +148,7 @@ tool) are documented in the following.
 
 ### Version 0.17.1
 
- * Fix regressions from 0.16.6 (caused by fix for issue #45)
+ * Fix regressions from 0.16.6 (caused by fix for issue [#45](../../issues/45))
 
  * Version number bump (should have been done in the last release)
 
