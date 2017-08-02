@@ -22,7 +22,7 @@ function hooks and conditional compilation.
 ----
 
  * [Installation](Installation)
- * [Usage](Usage of c2hs)
+ * [Usage](Usage-of-c2hs)
  * [Implementation of Haskell Binding Modules](Implementation of Haskell Binding Modules)
  * [Bug Reports and Suggestions](Bug Reports and Suggestions)
  * [Release Notes](Release Notes)
