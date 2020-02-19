@@ -255,7 +255,7 @@ sin  = {#call pure sin as "_sin"#}
 
 ```c2hs
 {#fun [pure] [unsafe] (cid | variadic cid[ctype1, ..., ctypem] ) [as (hsid | ^)]
-[ctxt =>] { parm1 , ... , parmn } -> parm
+[ctxt =>] { parm1 , ... , parmn } -> parm #}
 ```
 
 Function hooks are call hooks including parameter marshalling.  Thus,
