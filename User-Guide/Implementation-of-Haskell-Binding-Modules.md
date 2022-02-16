@@ -1,6 +1,6 @@
 A discussion of binding modules, the principles behind the tool, and a
 discussion of related work can be found in a research paper located at
-<http://www.cse.unsw.edu.au/~chak/papers/papers.html#c2hs>.  All
+<https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.26.5605>.  All
 features described in the paper, except `enum define` hooks are
 implemented in the tool, but since the publication of the paper, the
 tool has been extended further.  The library interface essentially
