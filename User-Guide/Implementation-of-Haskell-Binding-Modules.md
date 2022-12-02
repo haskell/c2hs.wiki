@@ -1,6 +1,6 @@
 A discussion of binding modules, the principles behind the tool, and a
 discussion of related work can be found in a research paper located at
-<https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.26.5605>.  All
+<https://citeseerx.ist.psu.edu/doc_view/pid/ac0483159935aacf838155a076100e120ee45b78>.  All
 features described in the paper, except `enum define` hooks are
 implemented in the tool, but since the publication of the paper, the
 tool has been extended further.  The library interface essentially
